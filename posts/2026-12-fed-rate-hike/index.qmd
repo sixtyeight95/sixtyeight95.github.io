@@ -1,0 +1,97 @@
+---
+title: "The Fed Is About to Raise Rates. Here's What It Means for Your Money."
+subtitle: "Markets expect a quarter-point hike on December 9. Credit cards and loans get pricier, but your savings could earn ten times more."
+author: "SixtyEight95"
+date: "2026-12-07"
+categories: [money, interest rates, economy]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/fed_hike_data.R")
+library(plotly)
+library(knitr)
+usd <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+f2  <- function(x) formatC(x, format = "f", digits = 2)
+```
+
+For most of the last two years, the question was when the Federal Reserve would **cut** interest rates. Now it's about to
+**raise** them. The Fed's next decision is **`r fed_meeting`**, and markets put the odds of a quarter-point hike at about **`r hike_odds`%**.
+Here's what that means for you.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+The Fed is expected to raise its benchmark rate from **`r target_now`** to **`r target_next`**. That makes **credit cards** and
+other variable-rate debt a little more expensive. But it also means **savings accounts pay more**: **`r usd(stash)`** earns about
+**`r usd(interest_avg)` a year** at the average bank, versus about **`r usd(interest_top)`** in a top high-yield savings account.
+:::
+
+## Why the Fed is raising rates
+
+The Fed raises rates to cool inflation. Its preferred inflation measure is running at about **3.3%**, well above its 2% goal,
+and the economy grew a strong **4.3%** this summer. (See our post on [whether the economy is good or bad](../2026-12-economy-good-or-bad/index.qmd).)
+
+```{r ff chart}
+p <- ff %>% filter(date >= as.Date("2019-01-01")) %>%
+  ggplot(aes(date, value)) + geom_step(color = "#F06A6A", linewidth = 1.1) +
+  theme_minimal(base_size = 13) + labs(x = NULL, y = "Federal funds rate (%)")
+ggplotly(p, tooltip = c("x", "y"))
+```
+
+After holding at 5.33% from mid-2023 to mid-2024, the Fed cut rates from late 2024 into early 2026. It started raising them
+again this fall.
+
+## What gets more expensive
+
+```{r borrow table}
+tribble(
+  ~`Type of loan`, ~`Average rate now`, ~`Does a Fed hike affect it?`,
+  "Credit cards (accounts charged interest)", paste0(formatC(card$value, format = "f", digits = 1), "%"), "Yes, usually within a billing cycle or two",
+  "New car loan (48 months, banks)", paste0(f2(car$value), "%"), "New loans, yes. Your existing fixed loan, no",
+  "30-year fixed mortgage", paste0(f2(mortgage$value), "%"), "Indirectly. Mortgages follow longer-term rates",
+  "Home equity line (HELOC)", "Varies", "Yes, most are variable"
+) %>% kable(align = "lrl", caption = "Source: Federal Reserve and Freddie Mac via FRED (latest available).")
+```
+
+A quarter-point hike on its own is small. On a **$`r format(card_balance, big.mark = ",")` credit card balance**, it adds only about **`r usd(hike_cost_card)` a year** in interest.
+The bigger problem is that card rates are already above 22%.
+
+## What pays more
+
+```{r save table}
+tribble(
+  ~`Where you keep cash`, ~Rate, ~`Yearly interest on $10,000`,
+  "Average savings account", paste0(savings_avg, "%"), usd(interest_avg),
+  "Average 1-year CD", paste0(cd12_avg, "%"), usd(stash * cd12_avg / 100),
+  "Top high-yield online savings", paste0("about ", top_savings, "%"), usd(interest_top)
+) %>% kable(align = "lrr", caption = "Source: FDIC national rates (Nov 2026); top savings rates from Fortune's daily survey (Nov 26, 2026).")
+```
+
+This is the biggest opportunity in the whole story. The average savings account pays almost nothing, while high-yield accounts
+pay more than 10 times as much, and they'll likely go up a bit more after a hike.
+
+## What to do
+
+1. **Move your savings** to a high-yield savings account or money market account. Make sure it's FDIC- or NCUA-insured.
+2. **Pay down credit cards first.** Their rates rise with the Fed, and no savings account comes close to 22%.
+3. **Don't panic about fixed-rate loans.** If your mortgage or car loan has a fixed rate, a Fed hike doesn't change it.
+4. **Shopping for a home?** Mortgage rates move with the 10-year Treasury, not directly with the Fed, so they may not jump.
+
+## The fine print
+
+- **The hike isn't certain.** Market odds come from CME FedWatch, as reported on November 30, and reflect trader bets, not a
+  Fed decision.
+- **Loan rates** are the latest available averages: credit cards and car loans from the Fed's quarterly data (August), and
+  mortgages from Freddie Mac's weekly survey (November 25).
+- **Top savings rates** change often and vary by bank.
+
+---
+
+**How we did this.** Rates are from FRED: federal funds (FEDFUNDS), 30-year mortgages (MORTGAGE30US), 48-month new car loans
+(TERMCBAUTO48NS), and credit cards (TERMCBCCINTNS). Savings and CD averages are from the FDIC's national rates (November 16,
+2026). Market odds are from CME FedWatch as reported by financial news on November 30, 2026.
+[Fed funds on FRED](https://fred.stlouisfed.org/series/FEDFUNDS) ·
+[FDIC national rates](https://www.fdic.gov/national-rates-and-rate-caps) ·
+[CME FedWatch](https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html)

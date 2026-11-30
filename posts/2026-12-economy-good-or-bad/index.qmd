@@ -1,0 +1,94 @@
+---
+title: "Is the Economy Good or Bad? Yes."
+subtitle: "Growth is strong and unemployment is low. But spending stalled, paychecks are slipping behind prices, and Americans feel worse than almost ever. Here's why both are true."
+author: "SixtyEight95"
+date: "2026-12-02"
+categories: [economy, inflation, jobs]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/economy_data.R")
+library(plotly)
+library(knitr)
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+```
+
+Last week the government said the economy grew at a **`r f1(gdp_now$value)`%** annual rate this summer, much faster than first
+reported. The same week, data showed Americans' spending, after inflation, went nowhere in October. So which is it?
+Both. Here's the data.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+**On paper**, the economy looks strong: **`r f1(gdp_now$value)`%** growth, **`r f1(unrate_now$value)`%** unemployment, and **`r jobs_now$chg`,000** jobs added in October.
+**At home**, it feels tight: prices rose **`r f1(cpi_yoy)`%** over the past year while the average hourly paycheck rose
+**`r f1(nominal_wage_yoy)`%**, so workers fell slightly behind. Consumer mood is near the lowest level ever recorded.
+:::
+
+## The "on paper" numbers
+
+```{r paper table}
+tribble(
+  ~Measure, ~Latest, ~`What it means`,
+  "Economic growth (GDP)", paste0("+", f1(gdp_now$value), "% (Jul–Sep, annual rate)"), "The economy is growing fast",
+  "Unemployment rate", paste0(f1(unrate_now$value), "% (October)"), "Most people who want jobs have them",
+  "Jobs added", paste0("+", jobs_now$chg, ",000 (October)"), "Employers are still hiring"
+) %>% kable(align = "lll", caption = "Source: BEA, BLS via FRED.")
+```
+
+## The "at home" numbers
+
+```{r home table}
+tribble(
+  ~Measure, ~Latest, ~`What it means`,
+  "Consumer spending, after inflation", paste0(formatC(pce_now$chg, format = "f", digits = 2), "% (October)"), "People stopped buying more",
+  "Hourly pay, after inflation", paste0(f1(real_wage_yoy), "% (Sept vs. a year earlier)"), "Paychecks are slipping behind prices",
+  "Consumer sentiment", paste0(f1(sent_now$value), " (October)"), "Near the lowest ever recorded"
+) %>% kable(align = "lll", caption = "Source: BEA, BLS, University of Michigan via FRED.")
+```
+
+## How Americans feel
+
+```{r sentiment chart}
+p <- sent %>% filter(date >= as.Date("2000-01-01")) %>%
+  ggplot(aes(date, value)) + geom_line(color = "#F06A6A", linewidth = 0.9) +
+  theme_minimal(base_size = 13) + labs(x = NULL, y = "Consumer sentiment index")
+ggplotly(p, tooltip = c("x", "y"))
+```
+
+The University of Michigan has asked Americans how they feel about the economy since the 1950s. The index averaged about
+**`r round(sent_2019)`** in 2019. It hit an all-time low of **`r f1(sent_low$value)`** in `r format(sent_low$date, "%B %Y")`, below even the 2022 inflation
+spike (`r f1(sent_low_before_2026$value)`), and it's now **`r f1(sent_now$value)`**.
+
+## Why the gap?
+
+1. **Prices are still rising faster than pay.** Prices are up **`r f1(cpi_yoy)`%** over the past year. The average hourly paycheck for
+   production and non-supervisory workers is up **`r f1(nominal_wage_yoy)`%**. That's a small loss, but it's a loss, and it follows years of
+   high prices that never came back down.
+2. **Growth isn't spread evenly.** A fast-growing economy can still leave many households behind if the gains go to
+   businesses, investment, or higher earners.
+3. **Rates are going up.** With the Fed's preferred inflation measure at **`r f1(core_yoy$yoy)`%**, well above its 2% goal, the Fed has
+   started raising interest rates again. That makes car loans, credit cards, and mortgages more expensive.
+
+## The bottom line
+
+If the economy feels worse than the headlines say, you're not imagining it. The economy as a whole is growing. For a lot
+of households, though, prices are still outrunning paychecks.
+
+## The fine print
+
+- **GDP growth** is the government's second estimate for July–September, at an annual rate.
+- **Real wages** compare September 2026 to September 2025, because October 2025 price data was never published due to the
+  government shutdown.
+- **Consumer spending** is real personal consumption expenditures, month over month.
+
+---
+
+**How we did this.** All data is from FRED: real GDP growth (A191RL1Q225SBEA), unemployment (UNRATE), payrolls (PAYEMS),
+real consumer spending (PCEC96), core PCE prices (PCEPILFE), consumer sentiment (UMCSENT), and average hourly earnings
+(AHETPI) compared with the Consumer Price Index (CPIAUCSL).
+[GDP on FRED](https://fred.stlouisfed.org/series/A191RL1Q225SBEA) ·
+[Consumer sentiment on FRED](https://fred.stlouisfed.org/series/UMCSENT) ·
+[Real spending on FRED](https://fred.stlouisfed.org/series/PCEC96)

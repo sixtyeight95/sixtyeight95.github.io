@@ -1,0 +1,85 @@
+---
+title: "Health Insurance for 2027: What's Going Up, and the Deadline You Can't Miss"
+subtitle: "Marketplace premiums are rising 13% on average, on top of 26% last year. Most people get help paying, but not everyone. Sign up by December 15."
+author: "SixtyEight95"
+date: "2026-12-01"
+categories: [health, insurance, cost of living]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/aca_data.R")
+library(knitr)
+usd <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+```
+
+If you buy your own health insurance through HealthCare.gov or your state's exchange (the "ACA Marketplace"), open
+enrollment for 2027 is happening now. About **`r enrolled_2026_m` million people** had Marketplace coverage this year. Here's what's
+changing, and what to do.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+The full price of a typical "benchmark" plan is going up **`r bench_change_2027`%** on average for 2027, after a **`r bench_change_2026`%** jump this year.
+That's about **`r bench_change_2025_2027`% in two years**. Most enrollees (**`r subsidized_share`%**) get subsidies that rise along with premiums, so many
+won't feel the full increase. But people who earn too much to qualify pay the full price. **Sign up by `r deadline_jan1`** for coverage
+starting January 1.
+:::
+
+## How much premiums are rising
+
+```{r premium table}
+tribble(
+  ~`Where you live`, ~`Benchmark premium change, 2026 → 2027`,
+  "States that use HealthCare.gov", paste0("+", bench_change_hcgov, "%"),
+  "States that run their own exchange", paste0("+", bench_change_sbm, "%"),
+  "All states (average)", paste0("+", bench_change_2027, "%")
+) %>% kable(align = "lr", caption = "Source: KFF analysis of 2027 benchmark silver premiums, Nov 2026.")
+```
+
+The "benchmark" plan is the second-cheapest silver plan in your area. It's the plan the government uses to calculate
+subsidies. Full-price increases vary a lot by state, from **`r state_low`** to **`r state_high`**.
+
+## Who's protected, and who isn't
+
+**If you get a subsidy:** your subsidy is tied to the benchmark plan's price. When that price goes up, your subsidy goes up
+too. So many people will see much smaller changes than the headline number, *if* they stay in a similar plan.
+
+**If you don't:** people with incomes above **400% of the federal poverty level** (roughly $63,000 or more for one person, or
+$129,000 or more for a family of four) don't qualify for subsidies and pay the full price. Larger, enhanced subsidies that once
+helped this group ended after 2025, which is why premiums for them have climbed so fast.
+
+## Other changes for 2027
+
+- **Higher out-of-pocket maximum.** The most one person can owe in a year for covered care rises to **$`r format(oop_max_2027, big.mark = ",")`**, up from
+  $`r format(oop_max_2026, big.mark = ",")`.
+- **Insurers are leaving.** `r carriers_exiting` insurers are pulling out of at least one state, and insurers are leaving in nearly half of
+  states. If yours is one of them, you'll need to pick a new plan.
+- **Fewer people enrolled.** Coverage fell by about **`r enrolled_drop_m` million people** from early 2025 to early 2026. The Congressional
+  Budget Office projects enrollment could drop to about **`r cbo_2027_m` million** in 2027.
+
+## What to do
+
+1. **Log in and compare**, even if you like your current plan. If you do nothing, you may be automatically re-enrolled in a
+   plan that costs more or that is leaving.
+2. **Update your income.** Your subsidy depends on your expected 2027 income.
+3. **Look beyond silver.** Bronze plans cost less each month but cost more when you need care. Pick based on how much care you
+   expect to use.
+4. **Mind the deadline.** In HealthCare.gov states, sign up by **`r deadline_jan1`** for coverage starting January 1. Open enrollment ends
+   **`r oe_end`**. State-run exchanges may have different dates, so check yours.
+
+## The fine print
+
+- **Premium changes** are KFF's averages for benchmark silver plans before subsidies. Your price depends on your age, location,
+  plan, and income.
+- **The 400% poverty line figures** are approximate, based on recent federal poverty guidelines.
+- **Enrollment and insurer figures** are from KFF and healthinsurance.org as of early November 2026.
+
+---
+
+**How we did this.** Figures are from KFF's "9 Things to Watch for the 2027 ACA Open Enrollment Period" (Nov 6, 2026) and
+healthinsurance.org's 2027 open enrollment guide (updated Nov 9, 2026).
+[KFF analysis](https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/) ·
+[healthinsurance.org guide](https://www.healthinsurance.org/blog/2027-aca-open-enrollment-whats-changing/) ·
+[HealthCare.gov](https://www.healthcare.gov/)

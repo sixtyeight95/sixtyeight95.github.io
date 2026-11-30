@@ -1,0 +1,101 @@
+---
+title: "What It Costs to Heat Your Home This Winter"
+subtitle: "Natural gas and electricity are up modestly from last year. Heating oil is up 65%. Here's what each costs, and how it compares to before the pandemic."
+author: "SixtyEight95"
+date: "2026-12-04"
+categories: [energy, cost of living, utilities]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/heating_data.R")
+library(plotly)
+library(knitr)
+usd  <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+usd2 <- function(x, d = 2) sprintf("$%.*f", as.integer(d), x)
+sg   <- function(x) paste0(ifelse(x > 0, "+", ""), round(x), "%")
+pc   <- function(x) paste0(round(x), "%")
+gas <- heat[1, ]; elec <- heat[2, ]; oil <- heat[3, ]
+```
+
+Winter is here, and so is the heating bill. How much it hurts depends mostly on **how your home is heated**. We looked at
+government price data for the three most common ways Americans heat their homes, besides propane.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+**Natural gas** (used by `r share_gas` of homes) is up about **`r pc(gas$yoy)`** from a year ago. **Electricity** (`r share_elec` homes) is up
+about **`r pc(elec$yoy)`**. **Heating oil** (`r share_oil` homes, mostly in the Northeast) is up **`r pc(oil$yoy)`**. A 200-gallon oil
+delivery now costs about **`r usd(oil$cost_now)`**, versus **`r usd(oil$cost_last)`** a year ago.
+:::
+
+## Prices right now
+
+```{r price table}
+heat %>%
+  transmute(Fuel = fuel,
+            `Price now` = paste0(usd2(sep_now, ifelse(unit == "kWh", 3, 2)), " per ", unit),
+            `A year ago` = paste0(usd2(sep_last, ifelse(unit == "kWh", 3, 2)), " per ", unit),
+            Change = sg(yoy),
+            `Example` = paste0(qty_label, ": ", usd(cost_now), " (was ", usd(cost_last), ")")) %>%
+  kable(align = "lrrrl", caption = "Source: BLS average retail prices, U.S. city average, September 2026 vs September 2025.")
+```
+
+Heating oil has climbed all year, along with diesel, which comes from the same part of each barrel of oil. The latest
+reading, for October, was **`r usd2(oil$now)` a gallon**.
+
+## How we got here
+
+```{r history chart}
+p <- heat_history %>%
+  group_by(fuel) %>% mutate(index = price / first(price) * 100) %>% ungroup() %>%
+  ggplot(aes(winter, index, color = fuel)) + geom_line(linewidth = 1.1) + geom_point() +
+  scale_color_manual(values = c("Natural gas" = "#2A9D8F", "Electricity" = "#F4B942", "Heating oil" = "#F06A6A")) +
+  geom_hline(yintercept = 100, linetype = "dashed", color = "grey60") +
+  theme_minimal(base_size = 13) +
+  labs(x = "Winter starting in", y = "Price (winter 2015-16 = 100)", color = NULL)
+ggplotly(p)
+```
+
+Compared with the winter of 2019-20, just before the pandemic:
+
+- **Natural gas** is up about **`r pc(gas$since_2019)`**.
+- **Electricity** is up about **`r pc(elec$since_2019)`**. (Our [electric bills post](../2026-11-electric-bills/index.qmd) digs into why.)
+- **Heating oil** has roughly **doubled**, up **`r pc(oil$since_2019)`**.
+
+## Some good news
+
+- **Wholesale natural gas is cheaper than expected.** In its November outlook, the Energy Information Administration
+  lowered its forecast for this winter's wholesale gas price to about **$`r henry_hub_winter`** per million Btu, 16% below its October
+  forecast. Wholesale prices take time to show up on home bills, but it helps.
+- **November started mild**, which cut heating demand early in the season.
+- **The weather still decides.** A cold January or February can raise bills far more than any price change.
+
+## How to cut the bill
+
+- **Ask about budget billing.** Many utilities will spread your winter costs evenly across the year.
+- **Seal drafts** around doors, windows, and attic hatches. It's one of the cheapest fixes there is.
+- **Turn the thermostat down** while you sleep or are away. Every degree helps.
+- **Heating oil customers:** ask your dealer about price caps, pre-buy plans, or buying groups.
+- **Need help?** The federal Low Income Home Energy Assistance Program (LIHEAP) helps eligible households with heating bills.
+  Your state's energy office or 211 can point you there.
+
+## The fine print
+
+- **Prices** are BLS average retail prices for U.S. cities. Your local rates may be much higher or lower.
+- **We compare September to September** because October 2025 price data was never published due to the government
+  shutdown.
+- **"Since 2019-20"** compares the latest monthly price (October 2026) with the average for October 2019 to March 2020.
+- **Shares of homes** by heating fuel are approximate, from the Census Bureau's American Community Survey. Propane, used by
+  about 1 in 20 homes, isn't in the BLS price data.
+
+---
+
+**How we did this.** Prices are BLS average retail prices via FRED: utility natural gas (APU000072620), electricity
+(APU000072610), and fuel oil #2 (APU000072511). The wholesale gas outlook is from EIA's Short-Term Energy Outlook
+(November 10, 2026).
+[Natural gas prices on FRED](https://fred.stlouisfed.org/series/APU000072620) ·
+[Heating oil prices on FRED](https://fred.stlouisfed.org/series/APU000072511) ·
+[EIA Short-Term Energy Outlook](https://www.eia.gov/outlooks/steo/) ·
+[LIHEAP](https://www.acf.hhs.gov/ocs/low-income-home-energy-assistance-program-liheap)

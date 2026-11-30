@@ -1,0 +1,101 @@
+---
+title: "Real Tree or Fake Tree? The Data Weighs In"
+subtitle: "A fake tree pays for itself in a few years and can be the greener choice, if you keep it long enough. But the real tree has a few things going for it too."
+author: "SixtyEight95"
+date: "2026-12-05"
+categories: [holidays, good news, cost of living]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/tree_data.R")
+library(knitr)
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+```
+
+It's the first weekend of December, which means it's time for the great American holiday debate: **real tree or fake
+tree?** We dug into the numbers on cost, the environment, and what everyone else is doing. (No judgment either way. This
+is a happy post.)
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+**On cost:** real trees start around **$`r real_tree_price`** this year, so a fake tree pays for itself in about **2 to 6 years**,
+depending on what you spend. **On the environment:** an industry-funded study found a fake tree comes out ahead if you keep
+it at least **`r lca_breakeven_yrs` years**. **What people choose:** **`r share_artificial`%** of homes putting up a tree this year will use an artificial
+one. Bottom line: keep a fake tree a long time, or buy a real one and recycle it. Both are good choices.
+:::
+
+## Which is cheaper?
+
+Real tree prices are holding steady this year, with trees **starting around $`r real_tree_price`**, according to sellers interviewed by ABC
+News. The Real Christmas Tree Board says more than **`r growers_holding`%** of growers aren't raising their wholesale prices.
+Artificial trees, meanwhile, are up about **`r fake_price_increase`** over the past two seasons, according to the American Christmas Tree
+Association.
+
+How many years until a fake tree beats buying a real one each year?
+
+```{r breakeven table}
+breakeven %>%
+  transmute(`Fake tree price` = paste0("$", price),
+            `Years to pay for itself` = f1(years),
+            `Savings over 10 years` = paste0("$", format(round(10 * real_tree_price - price), big.mark = ","))) %>%
+  kable(align = "lrr", caption = paste0("Assumes a real tree costs about $", real_tree_price, " a year. Doesn't include a stand, lights, or delivery."))
+```
+
+A real tree also means a stand, water, and getting rid of it in January. A fake tree means finding somewhere to store a
+big box for 11 months.
+
+## Which is greener?
+
+This one is trickier. A 2018 life-cycle study commissioned by the American Christmas Tree Association, which represents
+artificial tree makers, found that a fake tree has a smaller environmental footprint than buying a real tree every year,
+**as long as you keep it at least `r lca_breakeven_yrs` years**. The same study says the average fake tree is used about
+**`r avg_fake_life_yrs` years**.
+
+Because the study was paid for by the artificial tree industry, it's worth taking with a grain of salt. Some important
+details:
+
+- **Fake trees are mostly plastic and metal**, are usually made overseas, and generally can't be recycled.
+- **Real trees are a farm crop.** They take about **`r years_to_grow` years** to grow, and growers plant **`r seedlings_per_tree` seedlings** for every tree they cut.
+- **What happens after matters.** A real tree that gets chipped into mulch or composted is much better than one that ends
+  up in a landfill. Many towns pick them up for free in January.
+
+## In defense of the real tree
+
+```{r real table}
+tribble(
+  ~Fact, ~Number,
+  "Real Christmas trees sold in the U.S. each year", paste(real_sold_m, "million"),
+  "Christmas tree farms in the U.S.", format(farms, big.mark = ","),
+  "Trees growing on U.S. farms right now", paste(trees_growing_m, "million"),
+  "Average years to grow a 6-7 foot tree", as.character(years_to_grow)
+) %>% kable(align = "lr", caption = "Source: National Christmas Tree Association.")
+```
+
+Plus, the smell. No study needed.
+
+## What America picks
+
+In an Ipsos survey for the American Christmas Tree Association this October, **`r share_artificial`%** of households planning to put up a tree
+said they'd use an artificial one (including **`r share_both`%** who'll have both). Among people who own a fake tree, **`r keep_5_yrs`%** keep it
+about five years and another **`r keep_6_10_yrs`%** keep it six to ten.
+
+## The verdict
+
+- **Going fake?** Buy one you'll love, and keep it for years. That's when it wins on both cost and the environment.
+- **Going real?** Enjoy it, and recycle it in January.
+- **Either way**, the best tree is the one your family gathers around.
+
+Happy decorating from SixtyEight95. 🎄
+
+---
+
+**How we did this.** Real tree prices are from ABC News reporting (via iHeartRadio, Nov 24, 2026) and the Real Christmas Tree
+Board. Artificial tree price changes and survey results are from the American Christmas Tree Association and Ipsos
+(October 23-25, 2026). Environmental figures are from ACTA's 2018 life-cycle assessment. Real tree facts are from the National
+Christmas Tree Association.
+[ACTA survey](https://www.christmastreeassociation.org/press-releases/artificial-christmas-trees-continue-to-be-preferred-tree-to-display) ·
+[ACTA life-cycle study](https://www.christmastreeassociation.org/2018-acta-life-cycle-assessment) ·
+[NCTA tree facts](https://realchristmastrees.org/education/quick-tree-facts/)
