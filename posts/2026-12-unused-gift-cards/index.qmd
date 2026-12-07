@@ -1,0 +1,91 @@
+---
+title: "Check Your Junk Drawer: You Might Have Free Money on Old Gift Cards"
+subtitle: "Nearly half of Americans have at least one unused gift card, worth $244 on average. Here's why they get lost, and the rules that protect your balance."
+author: "SixtyEight95"
+date: "2026-12-14"
+categories: [money tips, holidays, shopping]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/gift_card_data.R")
+library(plotly)
+usd <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+```
+
+Before you buy anyone a gift card this year, check your wallet, your junk drawer, and your email. There's a good chance you
+already have one you forgot about.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+**`r unused_share`%** of American adults have at least one unused gift card, voucher, or store credit, according to Bankrate's latest survey.
+The average person who has one is sitting on **`r usd(unused_avg)`**. And about **1 in 3** people say they've **lost money** on a gift card
+because it expired, got lost, or the store closed.
+:::
+
+## Forgotten balances keep growing
+
+```{r history chart}
+p <- unused_history %>%
+  ggplot(aes(factor(year), avg, text = paste0(year, ": ", usd(avg)))) +
+  geom_col(fill = "#2A9D8F", width = 0.6) +
+  geom_text(aes(label = usd(avg)), vjust = -0.5) +
+  scale_y_continuous(limits = c(0, 280), labels = function(x) paste0("$", x)) +
+  theme_minimal(base_size = 13) +
+  labs(x = NULL, y = "Average unused balance")
+ggplotly(p, tooltip = "text")
+```
+
+The average unused balance more than doubled from **$116 in 2021** to **$244 in 2024**. The typical (median) amount is smaller, about
+**`r usd(unused_median)`**, because a few people hold big balances. Millennials hold the most on average, about **`r usd(gen_avg["Millennials"])`**.
+
+## How people lose the money
+
+Of the **`r lost_money`%** who have lost money on a gift card:
+
+- **`r lost_expired`%** of all adults had a card **expire**.
+- **`r lost_lost`%** **lost** the card.
+- **`r lost_closed`%** had the **store go out of business** first.
+
+(Some people had more than one of these happen.)
+
+## The rules that protect you
+
+Federal law gives store and bank gift cards some protection:
+
+- **The money can't expire for at least 5 years** from when the card was bought or last loaded.
+- **No inactivity fees for the first 12 months.** After a year of not using it, some cards can charge a monthly fee, so use it sooner.
+- **If the card itself expires but money is still on it**, you can ask for a free replacement card.
+- **Many states go further**, banning expiration dates or fees entirely.
+
+These rules don't cover reloadable prepaid cards or promotional cards (like a "free $10 card" with a purchase), which can expire sooner.
+
+## What to do with yours
+
+1. **Gather them up** and check each balance online or on the back of the card.
+2. **Use them first** for holiday shopping, before spending your own cash.
+3. **Snap a photo** of the card number and PIN, so losing the card doesn't mean losing the money.
+4. **Add them to the store's app** if it has one.
+5. **Don't want it?** Regift it, or sell it on a gift card exchange site. You'll usually get less than face value, but something beats nothing.
+
+## Giving one this year?
+
+Gift cards are still one of the most popular gifts, but they're fading. Only **`r nrf_give_share`%** of holiday shoppers plan to give one,
+down from **`r nrf_give_last`%** last year and the lowest in more than 20 years of the National Retail Federation's survey. **Restaurant** cards
+are the top pick. If you give one, choose a place the person actually goes, and include a gift receipt or the activation slip.
+
+## The fine print
+
+- **The unused-card numbers are from 2024**, Bankrate's most recent gift card survey. Balances have risen every year it was asked.
+- **Unused** includes gift cards, vouchers, and store credit.
+
+---
+
+**How we did this.** Unused gift card data is from Bankrate's survey of 2,373 adults by YouGov (August 19–21, 2024). Gift-giving
+plans are from the National Retail Federation's survey released November 19, 2026. Rules are from the Consumer Financial
+Protection Bureau's summary of federal gift card law.
+[Bankrate survey](https://www.bankrate.com/archive/gift-cards-survey/) ·
+[NRF](https://cdn.nrf.com/media-center/press-releases/183-million-consumers-expected-to-shop-during-thanksgiving-weekend) ·
+[CFPB on gift cards](https://www.consumerfinance.gov/about-us/blog/giving-or-receiving-gift-cards-know-the-terms-and-avoid-surprises/)
