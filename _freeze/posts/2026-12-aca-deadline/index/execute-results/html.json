@@ -1,0 +1,15 @@
+{
+  "hash": "7dffbcab84d127bc39d86995aadc0eb6",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"4 Days Left: The Health Insurance Deadline That Could Cost You\"\nsubtitle: \"Sign up or switch plans by December 15 for coverage that starts January 1. If you do nothing, you could get auto-renewed into a plan that costs a lot more.\"\nauthor: \"SixtyEight95\"\ndate: \"2026-12-11\"\ncategories: [health, insurance, cost of living]\nimage: infographic.png\n---\n\n\n::: {.cell}\n\n:::\n\n\nIf you buy your own health insurance on HealthCare.gov or a state exchange, **Tuesday, December 15** is the date that matters.\nPick a plan by then and your coverage starts **January 1**.\n\n## The short answer\n\n::: {.callout-note appearance=\"simple\"}\nThe full price of a typical plan is up **13%** for 2027, after **26%** this year. Most people get subsidies that\nrise too, but **doing nothing is risky**. You may be renewed automatically into a plan that costs more, covers less, or\nhas a different network. **Log in before December 15 and compare.**\n:::\n\n## Why \"auto-renew\" can backfire\n\nIf you don't pick a plan, the Marketplace usually renews you automatically. That sounds easy, but:\n\n- **Your plan may be gone.** 11 insurers are leaving at least one state for 2027. If yours is leaving, you'll be moved to a\n  different plan, possibly with different doctors.\n- **Your price may jump.** Premiums changed a lot this year. A cheaper plan with similar coverage may be available.\n- **Your subsidy may be off.** It's based on the income you reported. If your income changed, update it, or you could\n  owe money back at tax time.\n- **Out-of-pocket costs are higher.** The most one person can pay out of pocket in a year rises to **$12,000** in 2027, up from\n  $10,600.\n\n## What to do this week\n\n1. **Log in** to HealthCare.gov or your state's exchange.\n2. **Update your income** and household size.\n3. **Compare plans**, including the total cost (premium plus deductible), not just the monthly price.\n4. **Check that your doctors and prescriptions** are covered.\n5. **Pick a plan by December 15.**\n\nFree, unbiased help is available from local \"navigators.\" Search for help on HealthCare.gov or call 1-800-318-2596.\n\n## Missed it?\n\nYou can still sign up until **January 15** in most HealthCare.gov states, but coverage starts later. Some states that run their own\nexchanges set different dates, and several stay open longer. Check your state's site.\n\nFor the full picture on 2027 prices, see our post on [what's going up for health insurance in 2027](../2026-12-health-insurance-2027/index.qmd).\n\n---\n\n**How we did this.** Premium changes and insurer exits are from KFF (November 6, 2026). Out-of-pocket limits and deadlines\nare from HealthCare.gov and healthinsurance.org. State-run exchanges may use different dates.\n[HealthCare.gov](https://www.healthcare.gov/) ·\n[KFF](https://www.kff.org/)\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

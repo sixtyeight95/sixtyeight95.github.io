@@ -1,0 +1,76 @@
+---
+title: "Last Days to Ship for Christmas, and How Long You Have to Return It"
+subtitle: "The cheapest USPS options need to go out by Thursday, December 17. Here's every key deadline, plus the return windows at Amazon, Walmart, and Target."
+author: "SixtyEight95"
+date: "2026-12-13"
+categories: [holidays, shopping, money tips]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/shipping_data.R")
+library(knitr)
+day <- function(d) format(d, "%a, %b %d") |> sub(pattern = " 0", replacement = " ")
+```
+
+Christmas is 12 days away. If you're mailing gifts, the cheap options run out first. And if you're the one getting gifts,
+it helps to know how long you have to return them.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+**Ship by Thursday, December 17** for the cheapest USPS options. After that, you'll pay more for faster shipping, right up to
+**overnight on December 23**. Holiday returns at **Amazon and Walmart** run through **January 31**. **Target's** extended windows are
+shorter and depend on what you bought.
+:::
+
+## Shipping deadlines (lower 48 states)
+
+```{r ship table}
+ship %>%
+  arrange(date) %>%
+  transmute(`Send by` = day(date), Carrier = carrier, Service = service, Cost = c(
+    slowest = "$", medium = "$$", fastest = "$$$")[speed]) %>%
+  kable(align = "llll", caption = "For delivery by Christmas. USPS dates from usps.com; UPS and FedEx dates as reported by news outlets.")
+```
+
+**The money tip:** each day you wait moves you into a pricier service. Shipping the same box overnight can cost several
+times more than USPS Ground Advantage, so mailing early is the easiest way to save.
+
+A few more things:
+
+- **Alaska, Hawaii, and U.S. territories** need more time for Ground Advantage. Check your ZIP code on usps.com.
+- **International mail:** the USPS deadline for regular international service was **`r intl_deadline`**. Priority Mail Express
+  International is due by **`r intl_express_deadline`**.
+- **Military addresses (APO/FPO/DPO):** most First-Class and Priority deadlines were **`r military_deadline`**.
+- **UPS Ground and FedEx Ground** deadlines depend on your route. Check the carrier's site.
+- **Carriers are closed on Christmas Day.**
+
+## How long you have to return gifts
+
+```{r returns table}
+returns %>%
+  transmute(Store = store, `If bought` = bought, `Return by` = return_by, `Note` = note) %>%
+  kable(align = "llll", caption = "Holiday return policies as reported in November 2026. Check each store's site before you count on it.")
+```
+
+**Tips:**
+
+- **Ask for a gift receipt.** It lets the person return or exchange without seeing the price.
+- **Watch for return fees.** Some stores and online sellers charge for mail-in returns or restocking, especially for opened
+  electronics.
+- **Third-party sellers** on Amazon and Walmart's websites may have their own rules.
+
+## The fine print
+
+- **Deadlines are "recommended."** They're the carriers' best estimates, not guarantees, especially in bad weather.
+- **We couldn't open the UPS and FedEx holiday pages**, so their dates here are as reported by news outlets. Double-check before you ship.
+
+---
+
+**How we did this.** USPS deadlines are from the USPS 2026 holiday shipping page. UPS and FedEx dates were reported by NBC,
+Yahoo News, and other outlets in December 2026. Return policies were reported by retail news outlets in November 2026.
+[USPS holiday deadlines](https://www.usps.com/holiday/holiday-shipping-dates.htm) ·
+[UPS](https://www.ups.com/) ·
+[FedEx](https://www.fedex.com/)

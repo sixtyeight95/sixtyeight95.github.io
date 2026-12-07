@@ -1,0 +1,83 @@
+---
+title: "How Much Is Everyone Spending on Gifts This Year?"
+subtitle: "The average American plans to spend about $1,011, the same as last year. Prices are higher, so that money goes a little less far. And yes, people are buying themselves presents too."
+author: "SixtyEight95"
+date: "2026-12-12"
+categories: [holidays, shopping, cost of living]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/gift_data.R")
+library(plotly)
+library(knitr)
+usd <- function(x) paste0("$", formatC(round(x), format = "d", big.mark = ","))
+```
+
+Wondering if you're spending too much, or too little, on gifts this year? Here's what everyone else says they're doing.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+Americans plan to spend an average of **`r usd(gallup_avg)`** on holiday gifts, according to Gallup. That's about the **same as
+the last two years**. Prices are up about **`r cpi_yoy`%** from a year ago, so a flat budget quietly buys a little less. Retailers still
+expect holiday sales to top **$1 trillion** for the first time.
+:::
+
+## Where people land
+
+```{r buckets chart}
+p <- gallup_buckets %>%
+  mutate(bucket = factor(bucket, levels = rev(bucket))) %>%
+  ggplot(aes(share, bucket, text = paste0(bucket, ": ", share, "%"))) +
+  geom_col(fill = "#2A9D8F", width = 0.65) +
+  geom_text(aes(label = paste0(share, "%")), hjust = -0.2) +
+  scale_x_continuous(limits = c(0, 45)) +
+  theme_minimal(base_size = 13) +
+  labs(x = "Share of U.S. adults", y = "Planned gift spending")
+ggplotly(p, tooltip = "text")
+```
+
+More than a third of adults plan to spend **$1,000 or more**. About 3 in 10 plan to keep it under $500. The average gets pulled
+up by the big spenders, so a "typical" person spends less than $1,011.
+
+Compared with last year, **`r vs_last_year["same"]`%** say they'll spend about the same, **`r vs_last_year["less"]`%** less, and **`r vs_last_year["more"]`%** more.
+
+## Households: more stuff, fewer outings
+
+Deloitte asks about the whole household and all holiday spending, not just gifts. Its survey found:
+
+```{r deloitte table}
+tribble(
+  ~`What households plan to spend on`, ~`2026`, ~`Change from 2025`,
+  "Gifts and other holiday goods", usd(deloitte_goods), paste0("+", deloitte_goods_chg, "%"),
+  "Holiday activities (travel, events, eating out)", usd(deloitte_activ), paste0(deloitte_activ_chg, "%"),
+  "Total", usd(deloitte_hh), paste0("+", round((deloitte_hh / deloitte_hh_2025 - 1) * 100), "%")
+) %>% kable(align = "lrr", caption = "Source: Deloitte 2026 holiday retail survey of 4,000 U.S. consumers.")
+```
+
+Households earning $200,000 or more plan to spend about **`r usd(rich_hh)`**, more than twice the average.
+
+## Fun facts
+
+- **Treat yourself:** the average shopper plans to spend about **`r usd(self_gift)`** on gifts **for themselves** (Deloitte).
+- **Experiences are in:** **`r experience_share["2026"]`%** plan to give an experience, like concert tickets or a class, up from `r experience_share["2024"]`% two years ago.
+- **A trillion-dollar season:** the National Retail Federation expects November–December sales of about **$`r nrf_total_trn` trillion**, up
+  `r nrf_growth`% and the first time over $1 trillion. Part of that growth is higher prices, not just more stuff.
+
+## The fine print
+
+- **The surveys measure different things.** Gallup asks each adult about gifts only. Deloitte asks about the whole household,
+  including activities. Don't compare `r usd(gallup_avg)` with `r usd(deloitte_hh)` directly.
+- **These are plans, not receipts.** People often spend more than they expect.
+- **Gallup's average** has a margin of error of about ±`r usd(gallup_moe)`.
+
+---
+
+**How we did this.** Gift spending plans are from Gallup's November 4–19, 2026 survey of 1,002 adults. Household spending is
+from Deloitte's 2026 holiday survey (August 26 – September 10). The sales forecast is from the National Retail Federation.
+Inflation is the Consumer Price Index, September 2025 to September 2026.
+[Gallup](https://news.gallup.com/poll/717440/americans-buying-plans-steady-holiday-season-progresses.aspx) ·
+[Deloitte](https://www.deloitte.com/us/en/about/press-room/deloitte-holiday-spending-set-to-increase.html) ·
+[NRF](https://nrf.com/research-insights/holiday-data-and-trends/winter-holidays)
