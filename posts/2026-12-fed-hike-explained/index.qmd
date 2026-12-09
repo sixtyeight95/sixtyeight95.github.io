@@ -1,0 +1,112 @@
+---
+title: "The Fed Just Raised Rates. Here's What That Means for You, in Plain English."
+subtitle: "The Federal Reserve raised its key interest rate a quarter point to 4.00%–4.25%. What that actually is, what it touches, and what it means for a typical household."
+author: "SixtyEight95"
+date: "2026-12-09"
+categories: [money, interest rates, economy]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/fed_decision_data.R")
+library(plotly)
+library(knitr)
+usd <- function(x) paste0("$", formatC(x, format = "f", digits = ifelse(x %% 1 == 0, 0, 2), big.mark = ","))
+f2  <- function(x) formatC(x, format = "f", digits = 2)
+```
+
+On Wednesday, the Federal Reserve raised interest rates by **a quarter of a percentage point**. It's the **second hike this year**, after
+September, and the vote was unanimous (`r vote`). Here's what that means, without the jargon.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+The Fed made borrowing money **a little more expensive** to slow down rising prices. Over the next month or two, expect **credit card and
+other variable rates to tick up about 0.25 points**, and **savings accounts to pay a bit more**. If you have a **fixed-rate** mortgage, car loan,
+or student loan, **your payment doesn't change**.
+:::
+
+## What did the Fed actually do?
+
+The Fed sets a target for the **federal funds rate**, the interest banks charge each other for overnight loans. Think of it as the
+**wholesale price of money**. It just went from **`r range_old`** to **`r range_new`**.
+
+The Fed doesn't set the rate on your credit card or mortgage directly. But when money costs banks more, they pass that on: they
+charge borrowers more, and they compete a bit harder for your savings.
+
+## Why would they do that?
+
+**To fight inflation.** Prices are still rising faster than the Fed's **`r inflation_goal`% goal**. Fed officials expect inflation to end this year
+around **`r pce_2026_proj`%** by their preferred measure.
+
+Here's the logic: when borrowing costs more, people and businesses borrow and spend a little less. Less spending means stores and
+companies have a harder time raising prices. In the Fed's words, the hike "will help support a timely return of inflation to the
+Committee's 2 percent goal."
+
+**The trade-off:** slowing spending can also slow hiring. The economy lost about **`r format(abs(jobs$chg), big.mark = ",")`,000 jobs** in November, a nearly flat month,
+and unemployment is **`r unrate$value`%**. The Fed is betting the job market can handle it.
+
+## What does it affect?
+
+```{r effects table}
+tribble(
+  ~`If you have...`, ~`Does this hike change it?`, ~`Typical rate now`,
+  "A credit card balance", "Yes, usually within 1–2 billing cycles", paste0(formatC(card$value, format = "f", digits = 1), "%"),
+  "A home equity line (HELOC) or other variable-rate loan", "Yes, soon", "Varies",
+  "A savings account, money market, or new CD", "Yes, rates should inch up", paste0(savings_avg, "% avg. / ~", top_savings, "% top online"),
+  "A new car loan you haven't signed yet", "A little", paste0(f2(car$value), "%"),
+  "A new mortgage you haven't locked", "Indirectly. Mortgages follow longer-term rates", paste0(f2(mortgage$value), "%"),
+  "A fixed-rate mortgage, car loan, or federal student loan you already have", "No", "Locked in"
+) %>% kable(align = "lll", caption = "Rates: credit cards and car loans from the Fed (Aug 2026), mortgages from Freddie Mac (Dec 3, 2026), savings from the FDIC (Nov 2026).")
+```
+
+Many banks tie their **prime rate**, which drives most credit card rates, to the top of the Fed's range plus 3 points. That puts it
+around **`r prime_new`%** now.
+
+## What it means for a typical household
+
+- **Credit cards:** on a **`r usd(card_balance)` balance**, this hike adds about **`r usd(card_cost_hike)` a year** in interest. With both of this year's
+  hikes, that's about **`r usd(card_cost_year)` more** than in the summer. Not huge, but card rates were already above 22%.
+- **Savings:** this is the upside. **`r usd(stash)`** earns about **`r usd(interest_avg)` a year** at the average bank, versus about **`r usd(interest_top)`** in a top high-yield
+  account. Moving your savings is worth far more than any single rate hike.
+- **Buying a home:** mortgage rates didn't jump today, because they move with the 10-year Treasury, not the Fed. But a Fed that keeps
+  raising rates tends to keep mortgage rates from falling much.
+- **Prices at the store:** a hike doesn't make prices go **down**. The goal is for them to go up **more slowly**. That takes months, not weeks.
+- **Your job:** this is the part to watch. Higher rates are meant to cool the economy, and a cooler economy can mean slower hiring.
+
+## What's next?
+
+```{r projection chart}
+p <- proj %>%
+  mutate(year = factor(year, levels = year)) %>%
+  ggplot(aes(year, rate, text = paste0(year, ": ", rate, "%"))) +
+  geom_col(fill = c("#2A9D8F", "#F06A6A", "#2A9D8F", "#7FE0CF"), width = 0.6) +
+  geom_text(aes(label = paste0(rate, "%")), vjust = -0.5) +
+  scale_y_continuous(limits = c(0, 5.2)) +
+  theme_minimal(base_size = 13) +
+  labs(x = NULL, y = "Fed officials' median projection (%)")
+ggplotly(p, tooltip = "text")
+```
+
+The typical Fed official expects **about two more hikes in 2027**, reaching around **4.6%**, before rates come back down in 2028.
+These are projections, not promises. They change with each new inflation and jobs report. Officials don't all agree, either: in the
+Fed's own projections, nearly half expect three hikes, and one expects cuts.
+
+## What to do
+
+1. **Pay down credit card debt first.** It's the most expensive debt most people have, and it's the first to get pricier.
+2. **Move savings to a high-yield account** (FDIC- or NCUA-insured).
+3. **Fixed-rate loans:** nothing to do. Your rate is locked.
+4. **Shopping for a home or car?** Compare lenders. The rate you're offered matters more than today's hike.
+
+---
+
+**How we did this.** The decision and quotes are from the Federal Reserve's December 9, 2026 statement. Projections are the median
+from the Fed's Summary of Economic Projections, released the same day. The September hike is as reported by CNBC. Loan rates and
+jobs data are from FRED (MORTGAGE30US, TERMCBCCINTNS, TERMCBAUTO48NS, UNRATE, PAYEMS). Savings rates are from the FDIC
+(November 16, 2026) and Fortune's survey of top online accounts (November 26, 2026). The prime rate is the common "Fed rate plus 3
+points" convention; your bank may differ. For background, see our earlier post on [what a Fed hike means for your money](../2026-12-fed-rate-hike/index.qmd).
+[Fed statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) ·
+[Fed projections](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm) ·
+[FDIC national rates](https://www.fdic.gov/national-rates-and-rate-caps)
