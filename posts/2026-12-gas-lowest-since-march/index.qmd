@@ -1,0 +1,75 @@
+---
+title: "Gas Just Hit Its Lowest Price Since March"
+subtitle: "The national average fell to $3.46 a gallon, the 11th weekly drop in a row. That's about $15 back on every fill-up compared with September. But it's still higher than a year ago."
+author: "SixtyEight95"
+date: "2026-12-10"
+categories: [gas, energy, cost of living]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/gas_drop_data.R")
+library(plotly)
+money <- function(x) sprintf("$%.2f", x)
+day <- function(d) sub(" 0", " ", format(d, "%B %d"))
+```
+
+Some good news at the pump: the average price of regular gas fell to **`r money(gas_now$value)` a gallon** in the week of `r day(gas_now$date)`,
+according to the U.S. Energy Information Administration. That's the lowest since early March.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+Gas has dropped **`r streak` weeks in a row**, down **`r money(drop_from_recent)`** from **`r money(recent_high$value)`** in late September. A 15-gallon fill-up now costs
+about **`r money(fill_now)`**, versus **`r money(fill_recent)`** then. The catch: it's still about **`r round(vs_year * 100)`¢ a gallon more** than a year ago.
+:::
+
+## The year in gas prices
+
+```{r gas chart}
+p <- gas %>% filter(date >= as.Date("2025-06-01")) %>%
+  ggplot(aes(date, value, text = paste0(format(date, "%b %d, %Y"), ": ", money(value)))) +
+  geom_line(aes(group = 1), color = "#E6A817", linewidth = 1.2) +
+  scale_y_continuous(limits = c(0, 5), labels = function(x) paste0("$", x)) +
+  theme_minimal(base_size = 13) +
+  labs(x = NULL, y = "Average price, regular gas ($/gallon)")
+ggplotly(p, tooltip = "text")
+```
+
+Prices jumped in March and spent most of the spring, summer, and early fall between about $3.75 and $4.50. They peaked at
+**`r money(gas_peak$value)`** in May, rose back to **`r money(recent_high$value)`** in September, and have fallen every week since.
+
+## What it means for you
+
+```{r fillup table}
+tibble::tribble(
+  ~When, ~`Price per gallon`, ~`15-gallon fill-up`,
+  paste0("Now (", day(gas_now$date), ")"), money(gas_now$value), money(fill_now),
+  paste0("Late September (", day(recent_high$date), ")"), money(recent_high$value), money(fill_recent),
+  paste0("May peak (", day(gas_peak$date), ")"), money(gas_peak$value), money(fill_peak),
+  paste0("A year ago (", format(gas_year_ago$date, "%B %d, %Y") |> sub(pattern = " 0", replacement = " "), ")"), money(gas_year_ago$value), money(fill_year)
+) %>% knitr::kable(align = "lrr", caption = "Source: EIA weekly U.S. regular gasoline prices, via FRED (GASREGW).")
+```
+
+If you fill up once a week, the drop since September is worth roughly **$`r round((fill_recent - fill_now) * 4)` a month**. Compared with a year ago, though,
+you're still paying about **$`r round(fill_now - fill_year)` more per tank**.
+
+## Will it keep falling?
+
+Nobody knows for sure. Gas prices follow crude oil, refinery output, and the seasons. Demand usually slows in winter, which tends
+to help. But prices can turn quickly, as they did in March. Treat any forecast with caution.
+
+## The fine print
+
+- **This is a national average.** Prices in your state can be well above or below it. Check your state's average before
+  comparing.
+- **"Lowest since March"** compares weekly averages. The last week with a lower average was `r day(gas_last_this_low$date)`.
+- **A "fill-up"** here means 15 gallons. Your tank may be bigger or smaller.
+
+---
+
+**How we did this.** Weekly retail prices for regular gasoline (all formulations) are from the U.S. Energy Information
+Administration, via FRED series GASREGW. See also our earlier post on [gas prices and politics](../2026-11-gas-prices-politics/index.qmd).
+[Gas prices on FRED](https://fred.stlouisfed.org/series/GASREGW) ·
+[EIA gasoline and diesel update](https://www.eia.gov/petroleum/gasdiesel/)
