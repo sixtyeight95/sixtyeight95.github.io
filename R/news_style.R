@@ -62,3 +62,38 @@ news_footer <- function(source_line, y = 0.035) {
   ntxt("Real numbers on what life costs", 0.94, y + 0.012, 10, news$grey, "plain", just = "right")
   ntxt(source_line, 0.5, y - 0.02, 7.5, news$grey, "plain")
 }
+
+# ---------------------------------------------------------------------------
+# Photo-led design (Dec 2026, the version the user liked): a real photo behind everything,
+# shadowed text, a red pill for the deadline, and a rubber-stamp hook.
+# ---------------------------------------------------------------------------
+stxt <- function(label, x, y, size, color = news$white, face = "bold", just = "center", alpha = 1) {
+  if (alpha <= 0) return(invisible())
+  off <- 0.0025
+  ntxt(label, x + off, y - off * 0.56, size, "#000000", face, just, alpha * 0.7)
+  ntxt(label, x, y, size, color, face, just, alpha)
+}
+pill <- function(label, x, y, w, h, fill, size, alpha = 1, color = news$white) {
+  if (alpha <= 0) return(invisible())
+  grid.roundrect(x, y, w, h, r = unit(0.5, "snpc"), gp = gpar(fill = fill, col = NA, alpha = alpha))
+  ntxt(label, x, y, size, color, alpha = alpha)
+}
+stamp <- function(label, x, y, scale, alpha, angle = -10, w = 0.74, h = 0.1, size = 64) {
+  if (alpha <= 0) return(invisible())
+  pushViewport(viewport(x, y, width = w * scale, height = h * scale, angle = angle))
+  grid.roundrect(width = 0.98, height = 0.92, r = unit(0.08, "snpc"),
+                 gp = gpar(fill = "#05070A99", col = news$red, lwd = 9 * scale, alpha = alpha))
+  ntxt(label, 0.5, 0.5, size * scale, news$red, alpha = alpha)
+  popViewport()
+}
+# Photo background with a slow push-in; `dark` = overlay strength (0-1)
+photo_bg <- function(photo, t, seconds, dark) {
+  grid.newpage()
+  z <- 1 + 0.12 * min(t, seconds) / seconds
+  grid.raster(photo, x = 0.5, y = 0.5 + 0.03 * (z - 1), width = z, height = z, interpolate = TRUE)
+  grid.rect(gp = gpar(fill = "#05070A", col = NA, alpha = dark))
+  grid.rect(y = 0, height = 0.55, just = "bottom",
+            gp = gpar(col = NA, fill = linearGradient(c("#05070AF2", "#05070A00"), x1 = 0.5, y1 = 0, x2 = 0.5, y2 = 1)))
+  grid.rect(y = 1, height = 0.25, just = "top",
+            gp = gpar(col = NA, fill = linearGradient(c("#05070AB0", "#05070A00"), x1 = 0.5, y1 = 1, x2 = 0.5, y2 = 0)))
+}

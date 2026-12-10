@@ -1,0 +1,78 @@
+---
+title: "THC Gummies, Drinks and Vapes Are About to Be Banned. Here's What Changes Friday."
+subtitle: "A new federal limit of 0.4 milligrams of THC per container takes effect Dec. 11. One typical gummy is 25 times that."
+author: "SixtyEight95"
+date: "2026-12-10"
+categories: [hemp, THC, law, news]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/hemp_ban_data.R")
+```
+
+For the last few years, THC gummies, seltzers and vapes have been sold almost everywhere: gas stations, smoke shops, bars,
+even grocery stores. That's because a 2018 law made "hemp" legal, and products made from hemp could contain THC as long
+as they stayed under a weight-based limit. Starting **`r start_day`**, that changes.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+Under the new federal rule, a hemp product can contain no more than **`r limit_mg` milligrams of THC per container**, counting
+the whole package, not one serving. Most THC gummies and drinks have **`r typical_low` to `r typical_high` mg per serving**, so
+nearly all of them go over. Products above the limit no longer count as legal hemp under federal law.
+:::
+
+## How small is 0.4 mg?
+
+```{r compare}
+tibble::tribble(
+  ~Product, ~`THC`, ~`Times the new limit`,
+  "New federal limit (whole container)", "0.4 mg", "1×",
+  "Low-dose THC drink (one can)", "2 mg", "5×",
+  "Common gummy (one piece)", "10 mg", "25×",
+  "Bag of 20 10-mg gummies", "200 mg", "500×"
+) %>% knitr::kable(align = "lrr", caption = "Examples. Typical doses per CNBC; the bag is our own example. Check your product's label.")
+```
+
+## What's affected, and what isn't
+
+- **Affected:** THC drinks and seltzers, gummies and other edibles, and vapes sold as "hemp."
+- **Possibly affected:** some "full-spectrum" CBD products, which contain trace THC that can add up over a whole bottle.
+- **Not changed by this rule:** marijuana sold in state-licensed dispensaries, which is governed by state law.
+
+## Why it's happening
+
+The change came from the funding bill that ended last fall's record 43-day government shutdown. Supporters say intoxicating
+hemp products are sold with little oversight and too easily reach kids. It was set to start Nov. 12, but a September
+funding bill pushed most of it back to Dec. 11.
+
+## How big is this?
+
+- An industry estimate (Whitney Economics) puts the U.S. market for hemp-derived products, including CBD, at about
+  **$`r market_bn` billion** this year.
+- THC drinks alone sold **$`r drinks_m` million** in tracked stores over a year, up 70% (NielsenIQ).
+- In North Carolina, hemp THC sales reached about **$`r nc_sales_bn` billion** in 2025, nearly as much as the state's liquor
+  stores (WRAL).
+
+Distributors started cutting orders months ago, and some stores have already stopped restocking (CNBC).
+
+## Can it still be stopped?
+
+As of Thursday, nothing in Congress stops it. The government funding bills now moving don't include a delay. Sen. Rand Paul
+and Rep. James Comer asked the President to back a one-year delay. Other senators want it to take effect, citing kids'
+access. A bipartisan proposal would instead set a 21+ age limit and allow up to 10 mg of THC per drink.
+
+## The fine print
+
+- **Enforcement is unclear.** Federal agencies like the DEA enforce federal drug law, but no plan has been announced for
+  products already on shelves.
+- **State laws still matter.** A state can keep its own hemp rules, but that doesn't protect businesses from federal law.
+- **This is moving fast.** Facts are as of Dec. 10, 2026.
+
+---
+
+**How we did this.** Facts come from reporting by CNBC (Dec. 9), WRAL (Dec. 10) and Marijuana Moment (Dec. 9), which cite
+Whitney Economics and NielsenIQ. Photo: "Close-Up of Cannabis Plant in Sunlight," Wikimedia Commons, CC0. This post is
+news, not legal advice.
