@@ -4,3 +4,4 @@
 .RData
 
 **/*.quarto_ipynb
+social/photos/*.jpg

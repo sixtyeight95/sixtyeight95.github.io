@@ -1,0 +1,66 @@
+---
+title: "The Government Could Shut Down Friday at Midnight. Here's What That Means for You."
+subtitle: "The Senate's funding vote failed 45–50 on Wednesday. If Congress doesn't act by Friday at midnight, it would be the fourth shutdown since October 2025."
+author: "SixtyEight95"
+date: "2026-12-10"
+categories: [government, shutdown, travel, cost of living]
+image: infographic.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/shutdown_data.R")
+comma <- function(x) format(x, big.mark = ",")
+```
+
+Money for most of the federal government runs out **`r deadline_text`** (the end of Friday, Dec. 11). On Wednesday, the Senate
+voted **`r senate_yes`–`r senate_no`** on a short-term funding bill. It needed **`r senate_needed`** votes to move forward, so it failed.
+
+## The short answer
+
+::: {.callout-note appearance="simple"}
+If Congress doesn't pass a funding bill by Friday at midnight, most federal agencies shut down Saturday. Workers who protect
+life and safety, like **`r comma(tsa_officers)` TSA officers** and **`r comma(controllers)` air traffic controllers**, keep working,
+but without regular paychecks. Most other federal workers are sent home without pay until it ends.
+:::
+
+## What a shutdown would and wouldn't affect
+
+| | What happens |
+|---|---|
+| ✈️ **Airports** | TSA officers and air traffic controllers keep working without regular pay. In last fall's shutdown, missed paychecks led to call-outs, long security lines, and flight cuts at 40 busy airports. That took weeks to build up. |
+| 🏛️ **Most federal workers** | Sent home without pay ("furloughed"). Under a 2019 law, back pay normally comes after the shutdown ends. |
+| 💵 **Social Security** | Checks keep coming. |
+| 🪖 **Military** | Keeps working. Service members would work without pay until back pay is issued. |
+
+## The fourth shutdown in about 14 months
+
+```{r timeline}
+shutdowns %>%
+  mutate(`What closed` = ifelse(partial, "Homeland Security only", "Most of the government"),
+         start = format(start, "%b %d, %Y"), end = format(end, "%b %d, %Y")) %>%
+  select(Started = start, Ended = end, Days = days, `What closed`) %>%
+  knitr::kable(align = "llrl")
+```
+
+The October 2025 shutdown lasted **43 days**, the longest on record at the time. A partial shutdown that hit only the Department
+of Homeland Security this spring went even longer.
+
+## The way out
+
+The House passed a short-term funding bill on Wednesday, **`r house_yes`–`r house_no`**. It would keep most agencies funded
+at current levels through **`r stopgap_through`, 2027**. The Senate still has to pass it, and the President has to sign it,
+before Friday at midnight. The main fight is over limits Democrats want on spending for the war with Iran.
+
+## The fine print
+
+- **This is moving fast.** These facts are as of Thursday morning, Dec. 10. A deal could come at any time.
+- **Back pay is normal, not automatic in every case.** A 2019 law guarantees it, but recent guidance says Congress still
+  has to approve it in the bill that ends the shutdown.
+- **Some agencies are already funded** for the full year and would stay open. Which ones depends on the final bill.
+
+---
+
+**How we did this.** Vote counts and deadlines come from news reports by the Anadolu Agency (Dec. 10) and The Independent
+(Dec. 9). Earlier shutdown dates come from public records summarized on Wikipedia. Photo of the U.S. Capitol: Architect
+of the Capitol (public domain).
