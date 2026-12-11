@@ -1,0 +1,47 @@
+---
+title: "Nicky Hilton's $50 Lobster Salad, by the Numbers"
+subtitle: "A typical childcare worker would work about 3 hours to pay for it. Hilton's estimated fortune earns that much in about 5 minutes."
+author: "SixtyEight95"
+date: "2026-12-11"
+categories: [money, wages, pop culture]
+image: cover.png
+---
+
+```{r setup}
+source("../../R/fred.R")
+source("../../R/lobster_salad_data.R")
+money <- function(x) sprintf("$%.2f", x)
+```
+
+On a podcast episode released Nov. 30, Nicky Hilton told a story from about a decade ago. She offered to bring her nanny
+lunch from The Ivy in Los Angeles, and the nanny ordered the lobster salad. Hilton said she was embarrassed by the
+order and framed it as a story about manners. After days of backlash, she apologized on Dec. 10, calling the story
+"insensitive."
+
+We wondered what that salad costs in hours of work.
+
+## The math
+
+| | |
+|---|---|
+| The salad | about **$`r salad`** (The Ivy's menu price is a little over $50 per GMA; E! reported $48) |
+| Typical childcare worker pay | **`r money(nanny_wage)` an hour** (U.S. median, May 2025, BLS) |
+| Hours of work to pay for one salad | **about `r round(nanny_hours, 1)` hours** (before taxes) |
+| Nicky Hilton's estimated net worth | **$100 million** (Celebrity Net Worth estimate) |
+| What that earns at 5% a year | **`r money(earn_per_min)` a minute**, around the clock |
+| Time for her money to "earn" one salad | **about `r round(minutes_per_sal)` minutes** |
+| Salads her money earns while the nanny works for one | **about `r salads_in_shift`** |
+
+## The fine print
+
+- **Net worth figures for celebrities are estimates.** We used one public estimate. Her real number could be higher or lower.
+- **The 5% return is our assumption**, a typical long-run figure for a mix of investments. We don't know how her money is invested.
+- **Nanny pay varies a lot.** Private nannies in big, expensive cities often earn more than the national median for
+  childcare workers. At $25 an hour, the salad would still take two hours of work.
+- **The story is about 10 years old**, and the menu price is today's.
+
+---
+
+**How we did this.** Story details are from Good Morning America and E! News (Dec. 10, 2026). Wages are the May 2025 national
+median for childcare workers from the Bureau of Labor Statistics (via O*NET). Net worth estimate: Celebrity Net Worth.
+Photo in the Reel: Myles Kalus Anak Jihem, Wikimedia Commons, CC BY-SA 4.0.

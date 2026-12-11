@@ -1,0 +1,15 @@
+{
+  "hash": "c0f40f77aa382a2d8b5e8485203dc4b5",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Nicky Hilton's $50 Lobster Salad, by the Numbers\"\nsubtitle: \"A typical childcare worker would work about 3 hours to pay for it. Hilton's estimated fortune earns that much in about 5 minutes.\"\nauthor: \"SixtyEight95\"\ndate: \"2026-12-11\"\ncategories: [money, wages, pop culture]\nimage: cover.png\n---\n\n\n::: {.cell}\n\n:::\n\n\nOn a podcast episode released Nov. 30, Nicky Hilton told a story from about a decade ago. She offered to bring her nanny\nlunch from The Ivy in Los Angeles, and the nanny ordered the lobster salad. Hilton said she was embarrassed by the\norder and framed it as a story about manners. After days of backlash, she apologized on Dec. 10, calling the story\n\"insensitive.\"\n\nWe wondered what that salad costs in hours of work.\n\n## The math\n\n| | |\n|---|---|\n| The salad | about **$50** (The Ivy's menu price is a little over $50 per GMA; E! reported $48) |\n| Typical childcare worker pay | **$16.82 an hour** (U.S. median, May 2025, BLS) |\n| Hours of work to pay for one salad | **about 3 hours** (before taxes) |\n| Nicky Hilton's estimated net worth | **$100 million** (Celebrity Net Worth estimate) |\n| What that earns at 5% a year | **$9.51 a minute**, around the clock |\n| Time for her money to \"earn\" one salad | **about 5 minutes** |\n| Salads her money earns while the nanny works for one | **about 34** |\n\n## The fine print\n\n- **Net worth figures for celebrities are estimates.** We used one public estimate. Her real number could be higher or lower.\n- **The 5% return is our assumption**, a typical long-run figure for a mix of investments. We don't know how her money is invested.\n- **Nanny pay varies a lot.** Private nannies in big, expensive cities often earn more than the national median for\n  childcare workers. At $25 an hour, the salad would still take two hours of work.\n- **The story is about 10 years old**, and the menu price is today's.\n\n---\n\n**How we did this.** Story details are from Good Morning America and E! News (Dec. 10, 2026). Wages are the May 2025 national\nmedian for childcare workers from the Bureau of Labor Statistics (via O*NET). Net worth estimate: Celebrity Net Worth.\nPhoto in the Reel: Myles Kalus Anak Jihem, Wikimedia Commons, CC BY-SA 4.0.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
